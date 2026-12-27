@@ -91,6 +91,28 @@ mod compare {
                 println!("{:<26}{:>12}{:>12}{:>12}", line.name, text[0], text[1], text[2]);
             }
         }
+        known_misses();
+    }
+
+    /// Asks this processor for the numbers on which the Intel model is known to be wrong.
+    fn known_misses() {
+        println!("\nThe Intel model's known misses, on this processor");
+        for line in include_str!("../tests/answers/known-misses-intel-6-207.tsv").lines().skip(1) {
+            let [name, y, x, letter, real, model] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
+            let rounding = ROUNDINGS["nduz".find(letter).unwrap()];
+            let here = ask(&name.to_lowercase(), hex(y), hex(x), rounding).to_string();
+            let verdict = match here.as_str() {
+                here if here == real => "as the processor that found it",
+                here if here == model => "as the model",
+                _ => "neither",
+            };
+            println!("{name:<8} {y} {x} {letter}  {here}  {verdict}");
+        }
+    }
+
+    fn hex(text: &str) -> F80 {
+        let (word, significand) = text.split_once(':').unwrap();
+        F80::from_parts(u16::from_str_radix(word, 16).unwrap(), u64::from_str_radix(significand, 16).unwrap())
     }
 
     /// Four at a time, or as many as there are cores.
