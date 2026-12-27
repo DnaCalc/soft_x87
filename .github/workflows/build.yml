@@ -1,0 +1,77 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15 is an Apple processor, macos-15-intel an Intel one.
+        os: [ubuntu-22.04, ubuntu-22.04-arm, windows-2025, windows-11-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked
+      - name: Compare with this machine's own processor
+        run: cargo run --release --locked --example compare 200000 ${{ github.run_number }}
+      - run: python tools/pack.py native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: dist/*
+
+  portable:
+    needs: native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: native-*
+          path: dist
+          merge-multiple: true
+      - run: python tools/pack.py portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all
+          path: dist/*
+
+  # A tag makes a draft of a release. Somebody reads it and publishes it.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: portable
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: all
+          path: dist
+      - run: cd dist && sha256sum * > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" --draft --title "soft_x87 ${GITHUB_REF_NAME#v}" --notes-file CHANGELOG.md dist/*
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,12 @@
+target/
+dist/
+__pycache__/
+*.egg-info/
+/python/soft_x87/*.so
+/python/soft_x87/*.dll
+/python/soft_x87/*.dylib
+/js/soft_x87.wasm
+/csharp/**/bin/
+/csharp/**/obj/
+/csharp/SoftX87/native/
+/python/build/

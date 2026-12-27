@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soft_x87"
+version = "0.1.0"
+description = "The x87's logarithm, exponential, tangent and other instructions in software, with the last bits of an Intel or an AMD processor"
+
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["x87", "floating point", "80-bit", "reproducibility", "emulation"]
+
+[project.urls]
+Homepage = "https://github.com/DnaCalc/soft_x87"
+
+[tool.setuptools]
+packages = ["soft_x87"]
+
+[tool.setuptools.package-data]
+soft_x87 = ["*.so", "*.dylib", "*.dll", "py.typed"]

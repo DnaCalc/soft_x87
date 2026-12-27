@@ -1,0 +1,23 @@
+# GenuineIntel, family 6, model 207: digests of its own answers
+b44573a084a90c66	F2XM1, 2^-20 to 1
+38c820b841918723	FYL2X, any size
+ab58f5d22f073378	FYL2X, 7/8 to 9/8
+1ff043202fae8e1a	FPATAN, all quadrants
+42067d6d4f68282e	FPTAN, 2^-20 to 1
+bc838e5446ddb9ba	FPTAN, 1 to 2^63
+2fe60f3d7fccce8f	FSIN, 2^-20 to 1
+4000406204d4b680	FSIN, 1 to 2^63
+78ced0d2c9ea6c9a	FCOS, 2^-20 to 1
+21df4bc24f5e14ae	FCOS, 1 to 2^63
+712c6dc6ed88d5f4	FSINCOS, sine
+0a1967e156a65ed1	FSINCOS, cosine
+daa8466a18533554	FYL2XP1, 2^-20 to 1/4
+b78ddca3d80b7d65	FYL2XP1, 2^-70 to 2^-20
+451528edb11da4dd	FPATAN, far apart
+a5dbe6d1c366c3ca	FADD
+a082e83c9c555fbf	FSUB
+633e358e45710928	FMUL
+e8eb3bd0a0676318	FDIV
+61d33d2dce1271da	FSQRT
+4386589f0b39aff7	FRNDINT
+789bbb87b6247350	FSCALE
