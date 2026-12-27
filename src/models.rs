@@ -1,4 +1,4 @@
-// Copied by tools/sync from DnaCalc 3a30d7a5d180afa54773ef6d4c132cbb4014e853, crates/calc-func/src/ported/excel_numeric/soft87.rs.
+// Copied by tools/sync from DnaCalc 16c459fed15b34ca0ea97c8f31e3e72369afd2c3, crates/calc-func/src/ported/excel_numeric/soft87.rs.
 // Do not edit: change it there and copy it again.
 //! The x87 in software: the 80-bit extended format and the x87 operations Excel's CRT
 //! sequences reach, in portable Rust, so the chains in [`super`] give the same bits on wasm32 as
@@ -14,7 +14,9 @@
 //! * the transcendental instructions `F2XM1`, `FYL2X`, `FPATAN`, `FPTAN`, `FSIN` and `FCOS`, as
 //!   the exact function of their extended operands rounded once to the precision field. The
 //!   value is formed in a 128-bit software float (series after argument reduction) whose error
-//!   is far below the 64-bit rounding step.
+//!   is far below the 64-bit rounding step;
+//! * the same instructions as an Intel and as an AMD processor answer them (`intel`, `amd`),
+//!   with each maker's reduction, tables, polynomials and roundings in between.
 //!
 //! The hardware transcendental instructions are microcode, not specified to round correctly; the
 //! module tests measure where the exact-then-rounded form and the hardware differ, operation by
@@ -1654,6 +1656,8 @@ fn fyl2x_intel_series(s: Big, c: &[Big]) -> Big {
 /// finite and not 1. Found on INTEL-6-207, where the choice of `y` makes every one of those 67
 /// bits visible. INTEL-6-60 probes of the near-one path refine the fourth
 /// power and the coefficients (and .8, DnaCalc's docs/x87-atlas/CLAIMS.md).
+/// Rare misses are known where an inner sum lies almost at a rounding midpoint
+/// (`X87.FYL2X.INTEL-6-207.VALUE-known-misses`).
 fn fyl2x_intel_log2(x: &Unpacked) -> Big {
     let one = Big::from_u64(1);
     let near_one = (x.exp == -1 && x.sig >= 0xE000_0000_0000_0000)
@@ -2748,9 +2752,8 @@ pub(crate) mod intel {
         super::f2xm1_cut67(x, transcendental_cw(cw))
     }
 
-    /// `log2(x)` cut to 67 bits, times `y` exactly, rounded once: the form fitted to
-    /// probe results on INTEL-6-60. Measured state there: see the test
-    /// `fyl2x_models_against_this_processor`.
+    /// `log2(x)` formed in the processor's steps and cut to 67 bits (`fyl2x_intel_log2`), times
+    /// `y` exactly, rounded once.
     pub(crate) fn ext_fyl2x(y: &Ext80, x: &Ext80, cw: u16) -> Ext80 {
         super::fyl2x_intel(y, x, transcendental_cw(cw))
     }

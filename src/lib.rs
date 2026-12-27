@@ -125,7 +125,7 @@ impl fmt::Debug for F80 {
 /// Whose answer to give.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Model {
-    /// As Intel's processors answer. All eight instructions.
+    /// As Intel's processors answer. All eight instructions; the README lists nine known misses.
     Intel,
     /// As AMD's processors answer. [`f2xm1`], [`fyl2x`], [`fpatan`] and [`fptan`]; the other four
     /// return [`NotModelled`].
@@ -156,8 +156,7 @@ impl Rounding {
     }
 }
 
-/// There is no answer to give: the processors have none, or this library doesn't know it. It never
-/// gives an answer that it knows to be another one than the processor's.
+/// There is no answer to give: the processors have none, or this library has no model of it.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct NotModelled;
 

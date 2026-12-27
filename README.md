@@ -126,25 +126,27 @@ The folder [gists](gists) has five small programs that run by themselves:
 
 We compare the models with real processors, on numbers that were not used to build them.
 
-**Intel: no known difference.** Results that differ from an Intel processor (family 6, model 207), of 4,000,000 on each line: a million random numbers, each rounded in four ways. The other two columns show how much the choice of model matters.
+**Intel: nine known differences.** On ordinary random numbers we have found none. A search aimed at the hardest numbers, among about 230 million, found nine on which the model is wrong: five for FYL2X and four for FYL2XP1. Each is wrong by one unit in the last place of the 80 bits, which is 1/2048 of a unit in the last place of a 64-bit number. They are listed in [tests/answers](tests/answers/known-misses-intel-6-207.tsv), and we want to remove them. There are surely more that nobody has found.
+
+Results that differ from an Intel processor (family 6, model 207), of 4,000,000 on each line: a million random numbers, each rounded in four ways. The other two columns show how much the choice of model matters.
 
 <!-- counts -->
 | Instruction and numbers | Intel model | AMD model | Correctly rounded |
 |---|---:|---:|---:|
-| F2XM1, 2^-20 to 1 | 0 | 366,566 | 378,065 |
-| FYL2X, any size | 0 | 252,017 | 251,602 |
-| FYL2X, 7/8 to 9/8 | 0 | 698,290 | 670,995 |
-| FPATAN, all quadrants | 0 | 68,220 | 108,751 |
-| FPATAN, far apart | 0 | 61,491 | 97,485 |
-| FPTAN, 2^-20 to 1 | 0 | 210,892 | 191,745 |
-| FPTAN, 1 to 2^63 | 0 | 221,478 | 3,839,063 |
-| FSIN, 2^-20 to 1 | 0 | | 19,890 |
+| F2XM1, 2^-20 to 1 | 0 | 364,397 | 376,017 |
+| FYL2X, any size | 0 | 253,158 | 252,314 |
+| FYL2X, 7/8 to 9/8 | 0 | 697,468 | 670,105 |
+| FPATAN, all quadrants | 0 | 68,506 | 109,529 |
+| FPATAN, far apart | 0 | 61,238 | 96,589 |
+| FPTAN, 2^-20 to 1 | 0 | 211,137 | 191,087 |
+| FPTAN, 1 to 2^63 | 0 | 221,743 | 3,839,554 |
+| FSIN, 2^-20 to 1 | 0 | | 20,127 |
 | FSIN, 1 to 2^63 | 0 | | |
-| FCOS, 2^-20 to 1 | 0 | | 13,604 |
+| FCOS, 2^-20 to 1 | 0 | | 13,800 |
 | FCOS, 1 to 2^63 | 0 | | |
 | FSINCOS, sine and cosine, 2^-20 to 2^63 | 0 and 0 | | |
-| FYL2XP1, 2^-20 to 1/4 | 0 | | 519,257 |
-| FYL2XP1, 2^-70 to 2^-20 | 0 | | 364,157 |
+| FYL2XP1, 2^-20 to 1/4 | 0 | | 519,489 |
+| FYL2XP1, 2^-70 to 2^-20 | 0 | | 364,476 |
 <!-- end of counts -->
 
 **AMD: no known difference.** After each model was fixed it was compared with an AMD processor on new numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference.
@@ -157,9 +159,9 @@ You can repeat the comparison with your own PC. It takes about 20 seconds, and i
 cargo run --release --example compare 200000
 ```
 
-"No known difference" is not a proof. There are far more numbers than anybody can try, and we have tried a few processors, not all.
+None of this is a proof. There are far more numbers than anybody can try, and we have tried a few processors, not all.
 
-**What it leaves out.** It gives values, not the status flags. It always works with the x87's full 64-bit precision. Large angles are reduced with the short value of pi that the processors use, so `tan(1e15)` is as far from the true tangent as theirs is. That is on purpose.
+**What it leaves out.** It gives values only, not the status flags, and the models of FSIN, FCOS, FSINCOS and FYL2XP1 are for Intel only. It always works with the x87's full 64-bit precision. Large angles are reduced with the short value of pi that the processors use, so `tan(1e15)` is as far from the true tangent as theirs is. That is on purpose.
 
 **Speed.** One function takes about half a microsecond to 3 microseconds, 25 to 90 times as long as the processor's own instruction.
 
