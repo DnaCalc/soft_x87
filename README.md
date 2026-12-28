@@ -112,15 +112,15 @@ console.log(ln(121.78, "amd")); // 4.8022161381804285
 
 ### Complete examples
 
-The folder [gists](gists) has five small programs that run by themselves:
+Five small programs that run by themselves, each as a Gist. The same files are in the folder [gists](gists).
 
 | | |
 |---|---|
-| [Python](gists/python/which_processor.py) | Which maker's processor calculated these saved logarithms? |
-| [JavaScript](gists/javascript/amounts.mjs) | Which amounts from 0.01 to 1000.00 have a logarithm that depends on the PC? (Six of 100,000.) |
-| [C#](gists/csharp/Program.cs) | A test with a recorded result, which passes on every machine |
-| [C](gists/c/exp_x87.c) | e^x with the x87's steps, on a machine without one |
-| [Rust](gists/rust/main.rs) | Does the x87 of this PC answer as Intel or as AMD? |
+| [Python](https://gist.github.com/govert/abb3c87454fbc5c99e116ad2b2e8a908) | Which maker's processor calculated these saved logarithms? |
+| [JavaScript](https://gist.github.com/govert/79ad3390bace275415f06c410f2c451b) | Which amounts from 0.01 to 1000.00 have a logarithm that depends on the PC? (Six of 100,000.) |
+| [C#](https://gist.github.com/govert/20ef04370101bf201981bc6c3b200039) | A test with a recorded result, which passes on every machine |
+| [C](https://gist.github.com/govert/11c16a6c2f4de48a057bcee7ee938dfd) | e^x with the x87's steps, on a machine without one |
+| [Rust](https://gist.github.com/govert/50b8d694b5178a9c2f611f814b17c60c) | Does the x87 of this PC answer as Intel or as AMD? |
 
 ## How close it is
 
