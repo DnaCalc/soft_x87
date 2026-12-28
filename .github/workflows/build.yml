@@ -30,6 +30,8 @@ jobs:
       - run: cargo test --release --locked
       - name: Compare with this machine's own processor
         run: cargo run --release --locked --example compare 200000 ${{ github.run_number }}
+      - name: This machine's own answers as digests, for tests/answers
+        run: cargo run --release --locked --example compare record
       - run: python tools/pack.py native
       - uses: actions/upload-artifact@v4
         with:

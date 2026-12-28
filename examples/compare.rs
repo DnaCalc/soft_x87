@@ -91,7 +91,9 @@ mod compare {
                 println!("{:<26}{:>12}{:>12}{:>12}", line.name, text[0], text[1], text[2]);
             }
         }
-        known_misses();
+        if processor().starts_with("GenuineIntel") {
+            known_misses();
+        }
     }
 
     /// Asks this processor for the numbers on which the Intel model is known to be wrong.
