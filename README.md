@@ -149,7 +149,7 @@ The table is a further run, on another Intel processor (family 6, model 106): re
 | FYL2XP1, 2^-70 to 2^-20 | 0 | | 365,972 |
 <!-- end of counts -->
 
-**AMD: no known difference.** After each model was fixed it was compared with an AMD processor on new numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. Those were processors of family 23; shorter runs on two of family 25 found none either. We have searched less closely here than for Intel: no search has aimed at the inner steps of AMD's calculation yet.
+**AMD: no known difference.** After each model was fixed it was compared with an AMD processor on new numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. Those were processors of family 23; shorter runs on two of family 25 and one of family 26 found none either. We have searched less closely here than for Intel: no search has aimed at the inner steps of AMD's calculation yet.
 
 **Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on an Intel processor (family 6, model 207) and on two AMD processors of family 23. The answers are in [tests/answers](tests/answers), and the tests compare with them on every machine.
 
