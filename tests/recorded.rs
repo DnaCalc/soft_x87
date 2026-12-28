@@ -118,15 +118,13 @@ fn the_makers_differ_where_the_processors_do() {
     assert_eq!(ask(Model::Amd), Ok(hex("3ffe:a61298e1e069bc97")));
 }
 
-/// The numbers on which the Intel model is known to be wrong, by one unit of the 80 bits. When the
-/// model improves, this fails: take the repaired lines out of the list and out of the README.
+/// Nine logarithms that earlier versions of the Intel model missed by one unit of the 80 bits.
 #[test]
-fn known_misses_as_intel() {
-    for line in include_str!("answers/known-misses-intel-6-207.tsv").lines().skip(1) {
-        let [name, y, x, letter, real, wrong] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
+fn hard_numbers_as_intel() {
+    for line in include_str!("answers/hard-intel-6-207.tsv").lines().skip(1) {
+        let [name, y, x, letter, real] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
         let function = if name == "FYL2X" { fyl2x } else { fyl2xp1 };
-        let ours = function(hex(y), hex(x), Model::Intel, ROUNDINGS["nduz".find(letter).unwrap()]).unwrap();
-        assert_eq!(ours, hex(wrong), "{line}");
-        assert_eq!(hex(wrong).significand().abs_diff(hex(real).significand()), 1, "{line}");
+        let ours = function(hex(y), hex(x), Model::Intel, ROUNDINGS["nduz".find(letter).unwrap()]);
+        assert_eq!(ours, Ok(hex(real)), "{line}");
     }
 }

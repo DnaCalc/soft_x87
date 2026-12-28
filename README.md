@@ -126,32 +126,32 @@ The folder [gists](gists) has five small programs that run by themselves:
 
 We compare the models with real processors, on numbers that were not used to build them.
 
-**Intel: nine known differences.** On ordinary random numbers we have found none. A search aimed at the hardest numbers, among about 230 million, found nine on which the model is wrong: five for FYL2X and four for FYL2XP1. Each is wrong by one unit in the last place of the 80 bits, which is 1/2048 of a unit in the last place of a 64-bit number. They are listed in [tests/answers](tests/answers/known-misses-intel-6-207.tsv), and we want to remove them. There are surely more that nobody has found.
+**Intel: no known difference.** On an Intel processor of family 6, model 207, 36,000,000 random numbers over the eight instructions gave no difference. Random numbers rarely hit the hardest places, so we also searched for numbers where several inner roundings are close at once. That search had found differences in earlier versions, which are repaired. On this version it gave none on 132,974 such numbers. A few of the innermost steps it could not reach; those rest on answers recorded earlier.
 
-Results that differ from an Intel processor (family 6, model 207), of 4,000,000 on each line: a million random numbers, each rounded in four ways. The other two columns show how much the choice of model matters. A shorter run on a Core i7-8700B, in an Intel Mac, found no difference either.
+The table is a further run, on another Intel processor (family 6, model 106): results that differ, of 4,000,000 on each line, a million random numbers each rounded in four ways. The other two columns show how much the choice of model matters.
 
 <!-- counts -->
 | Instruction and numbers | Intel model | AMD model | Correctly rounded |
 |---|---:|---:|---:|
-| F2XM1, 2^-20 to 1 | 0 | 364,397 | 376,017 |
-| FYL2X, any size | 0 | 253,158 | 252,314 |
-| FYL2X, 7/8 to 9/8 | 0 | 697,468 | 670,105 |
-| FPATAN, all quadrants | 0 | 68,506 | 109,529 |
-| FPATAN, far apart | 0 | 61,238 | 96,589 |
-| FPTAN, 2^-20 to 1 | 0 | 211,137 | 191,087 |
-| FPTAN, 1 to 2^63 | 0 | 221,743 | 3,839,554 |
-| FSIN, 2^-20 to 1 | 0 | | 20,127 |
+| F2XM1, 2^-20 to 1 | 0 | 365,830 | 376,986 |
+| FYL2X, any size | 0 | 251,410 | 251,344 |
+| FYL2X, 7/8 to 9/8 | 0 | 699,322 | 672,300 |
+| FPATAN, all quadrants | 0 | 68,207 | 108,702 |
+| FPATAN, far apart | 0 | 61,161 | 96,726 |
+| FPTAN, 2^-20 to 1 | 0 | 211,050 | 191,918 |
+| FPTAN, 1 to 2^63 | 0 | 221,463 | 3,838,343 |
+| FSIN, 2^-20 to 1 | 0 | | 19,793 |
 | FSIN, 1 to 2^63 | 0 | | |
-| FCOS, 2^-20 to 1 | 0 | | 13,800 |
+| FCOS, 2^-20 to 1 | 0 | | 13,925 |
 | FCOS, 1 to 2^63 | 0 | | |
 | FSINCOS, sine and cosine, 2^-20 to 2^63 | 0 and 0 | | |
-| FYL2XP1, 2^-20 to 1/4 | 0 | | 519,489 |
-| FYL2XP1, 2^-70 to 2^-20 | 0 | | 364,476 |
+| FYL2XP1, 2^-20 to 1/4 | 0 | | 520,394 |
+| FYL2XP1, 2^-70 to 2^-20 | 0 | | 365,972 |
 <!-- end of counts -->
 
-**AMD: no known difference.** After each model was fixed it was compared with an AMD processor on new numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference.
+**AMD: no known difference.** After each model was fixed it was compared with an AMD processor on new numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. Those were processors of family 23; shorter runs on two of family 25 found none either. We have searched less closely here than for Intel: no search has aimed at the inner steps of AMD's calculation yet.
 
-**Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on the Intel processor above and on two AMD processors of family 23. The answers are in [tests/answers](tests/answers), and the tests compare with them on every machine.
+**Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on an Intel processor (family 6, model 207) and on two AMD processors of family 23. The answers are in [tests/answers](tests/answers), and the tests compare with them on every machine.
 
 You can repeat the comparison with your own PC. It takes about 20 seconds, and if your processor gives another answer, please [tell us](https://github.com/DnaCalc/soft_x87/issues):
 

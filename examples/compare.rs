@@ -92,22 +92,18 @@ mod compare {
             }
         }
         if processor().starts_with("GenuineIntel") {
-            known_misses();
+            hard_numbers();
         }
     }
 
-    /// Asks this processor for the numbers on which the Intel model is known to be wrong.
-    fn known_misses() {
-        println!("\nThe Intel model's known misses, on this processor");
-        for line in include_str!("../tests/answers/known-misses-intel-6-207.tsv").lines().skip(1) {
-            let [name, y, x, letter, real, model] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
+    /// Asks this processor for the nine logarithms that were hardest to get right.
+    fn hard_numbers() {
+        println!("\nNine hard logarithms, on this processor and on Intel's family 6, model 207");
+        for line in include_str!("../tests/answers/hard-intel-6-207.tsv").lines().skip(1) {
+            let [name, y, x, letter, recorded] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
             let rounding = ROUNDINGS["nduz".find(letter).unwrap()];
             let here = ask(&name.to_lowercase(), hex(y), hex(x), rounding).to_string();
-            let verdict = match here.as_str() {
-                here if here == real => "as the processor that found it",
-                here if here == model => "as the model",
-                _ => "neither",
-            };
+            let verdict = if here == recorded { "the same" } else { "different" };
             println!("{name:<8} {y} {x} {letter}  {here}  {verdict}");
         }
     }
