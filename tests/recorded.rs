@@ -118,13 +118,36 @@ fn the_makers_differ_where_the_processors_do() {
     assert_eq!(ask(Model::Amd), Ok(hex("3ffe:a61298e1e069bc97")));
 }
 
+/// The lines whose answers differ from the model's, of numbers chosen because several inner
+/// roundings are close at once.
+fn hard_misses(answers: &str, model: Model) -> Vec<&str> {
+    let differs = |line: &&str| {
+        let fields: Vec<_> = line.split('\t').collect();
+        let x = hex(fields[2]);
+        let y = if fields[1] == "-" { x } else { hex(fields[1]) };
+        ROUNDINGS.into_iter().zip(&fields[3..]).any(|(rounding, real)| {
+            let ours = match fields[0] {
+                "F2XM1" => f2xm1(x, model, rounding),
+                "FYL2X" => fyl2x(y, x, model, rounding),
+                "FYL2XP1" => fyl2xp1(y, x, model, rounding),
+                "FPATAN" => fpatan(y, x, model, rounding),
+                "FPTAN" => fptan(x, model, rounding),
+                other => panic!("{other}"),
+            };
+            ours != Ok(hex(real))
+        })
+    };
+    answers.lines().skip(1).filter(differs).collect()
+}
+
 /// Nine logarithms that earlier versions of the Intel model missed by one unit of the 80 bits.
 #[test]
 fn hard_numbers_as_intel() {
-    for line in include_str!("answers/hard-intel-6-207.tsv").lines().skip(1) {
-        let [name, y, x, letter, real] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
-        let function = if name == "FYL2X" { fyl2x } else { fyl2xp1 };
-        let ours = function(hex(y), hex(x), Model::Intel, ROUNDINGS["nduz".find(letter).unwrap()]);
-        assert_eq!(ours, Ok(hex(real)), "{line}");
-    }
+    assert_eq!(hard_misses(include_str!("answers/hard-intel-6.tsv"), Model::Intel), Vec::<&str>::new());
+}
+
+/// Among them 449 numbers for which earlier versions of the AMD model missed F2XM1 by one unit.
+#[test]
+fn hard_numbers_as_amd() {
+    assert_eq!(hard_misses(include_str!("answers/hard-amd-23.tsv"), Model::Amd), Vec::<&str>::new());
 }

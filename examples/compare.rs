@@ -91,21 +91,29 @@ mod compare {
                 println!("{:<26}{:>12}{:>12}{:>12}", line.name, text[0], text[1], text[2]);
             }
         }
-        if processor().starts_with("GenuineIntel") {
-            hard_numbers();
-        }
+        hard_numbers();
     }
 
-    /// Asks this processor for the nine logarithms that were hardest to get right.
+    /// Asks this processor for the numbers that were hardest to get right for its maker.
     fn hard_numbers() {
-        println!("\nNine hard logarithms, on this processor and on Intel's family 6, model 207");
-        for line in include_str!("../tests/answers/hard-intel-6-207.tsv").lines().skip(1) {
-            let [name, y, x, letter, recorded] = line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line}") };
-            let rounding = ROUNDINGS["nduz".find(letter).unwrap()];
-            let here = ask(&name.to_lowercase(), hex(y), hex(x), rounding).to_string();
-            let verdict = if here == recorded { "the same" } else { "different" };
-            println!("{name:<8} {y} {x} {letter}  {here}  {verdict}");
+        let recorded = match processor().split_once(',').unwrap().0 {
+            "GenuineIntel" => include_str!("../tests/answers/hard-intel-6.tsv"),
+            "AuthenticAMD" => include_str!("../tests/answers/hard-amd-23.tsv"),
+            _ => return,
+        };
+        let (mut asked, mut different) = (0, 0);
+        for line in recorded.lines().skip(1) {
+            let fields: Vec<_> = line.split('\t').collect();
+            let y = if fields[1] == "-" { F80::from_f64(1.0) } else { hex(fields[1]) };
+            for (rounding, answer) in ROUNDINGS.into_iter().zip(&fields[3..]) {
+                asked += 1;
+                if ask(&fields[0].to_lowercase(), y, hex(fields[2]), rounding) != hex(answer) {
+                    different += 1;
+                    println!("{line}: another answer with {rounding:?}");
+                }
+            }
         }
+        println!("\nHard numbers for this maker: {different} of {asked} answers differ from the recorded ones");
     }
 
     fn hex(text: &str) -> F80 {
