@@ -128,7 +128,7 @@ We compare the models with real processors, on numbers that were not used to bui
 
 **Intel: nine known differences.** On ordinary random numbers we have found none. A search aimed at the hardest numbers, among about 230 million, found nine on which the model is wrong: five for FYL2X and four for FYL2XP1. Each is wrong by one unit in the last place of the 80 bits, which is 1/2048 of a unit in the last place of a 64-bit number. They are listed in [tests/answers](tests/answers/known-misses-intel-6-207.tsv), and we want to remove them. There are surely more that nobody has found.
 
-Results that differ from an Intel processor (family 6, model 207), of 4,000,000 on each line: a million random numbers, each rounded in four ways. The other two columns show how much the choice of model matters. A shorter run on a processor of 2012 (model 58) found no difference either.
+Results that differ from an Intel processor (family 6, model 207), of 4,000,000 on each line: a million random numbers, each rounded in four ways. The other two columns show how much the choice of model matters. A shorter run on an Intel Mac found no difference either.
 
 <!-- counts -->
 | Instruction and numbers | Intel model | AMD model | Correctly rounded |

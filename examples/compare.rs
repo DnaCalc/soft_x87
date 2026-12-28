@@ -177,6 +177,14 @@ mod compare {
         let base = (version >> 8) & 15;
         let family = base + if base == 15 { (version >> 20) & 255 } else { 0 };
         let model = ((version >> 4) & 15) | ((version >> 16) & 15) << 4;
-        format!("{}, family {family}, model {model}", String::from_utf8_lossy(&maker))
+        // A virtual machine can give another family and model than the processor has. The name helps then.
+        let name = if std::arch::x86_64::__cpuid(0x8000_0000).eax < 0x8000_0004 {
+            String::new()
+        } else {
+            let parts = (0x8000_0002..=0x8000_0004).map(|leaf| std::arch::x86_64::__cpuid(leaf));
+            let bytes: Vec<u8> = parts.flat_map(|p| [p.eax, p.ebx, p.ecx, p.edx]).flat_map(u32::to_le_bytes).collect();
+            format!(", {}", String::from_utf8_lossy(&bytes).trim_matches(['\0', ' ']))
+        };
+        format!("{}, family {family}, model {model}{name}", String::from_utf8_lossy(&maker))
     }
 }
