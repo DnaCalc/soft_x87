@@ -149,7 +149,7 @@ The table is a further run, on another Intel processor (family 6, model 106): re
 | FYL2XP1, 2^-70 to 2^-20 | 0 | | 365,972 |
 <!-- end of counts -->
 
-**AMD: no known difference.** On random numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. On the hardest numbers, chosen because several inner roundings are close at once: 98,982 numbers in four roundings, also without a difference. That search had found 449 numbers on which an earlier version of F2XM1 was wrong, always by one unit in the last place of the 80 bits. It is repaired. All this was on processors of family 23. Shorter runs of random numbers on two processors of family 25 and one of family 26 found none either.
+**AMD: no known difference.** On random numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. On the hardest numbers, chosen because several inner roundings are close at once: 98,982 numbers in four roundings, also without a difference. That search had found 449 numbers on which an earlier version of F2XM1 was wrong, always by one unit in the last place of the 80 bits. It is repaired. All this was on processors of family 23. Newer ones answer the same, as far as we asked: families 25 and 26, with random numbers and with 4,602 of the hardest.
 
 **Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on an Intel processor (family 6, model 207) and on two AMD processors of family 23. The answers are in [tests/answers](tests/answers), and the tests compare with them on every machine.
 
