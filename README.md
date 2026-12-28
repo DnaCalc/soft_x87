@@ -128,7 +128,7 @@ We compare the models with real processors, on numbers that were not used to bui
 
 **Intel: no known difference.** On an Intel processor of family 6, model 207, 36,000,000 random numbers over the eight instructions gave no difference. Random numbers rarely hit the hardest places, so we also searched for numbers where several inner roundings are close at once. That search had found differences in earlier versions, which are repaired. On this version it gave none on 132,974 such numbers. A few of the innermost steps it could not reach; those rest on answers recorded earlier.
 
-The table is a further run, on another Intel processor (family 6, model 106): results that differ, of 4,000,000 on each line, a million random numbers each rounded in four ways. The other two columns show how much the choice of model matters.
+The table is a further run, on another Intel processor (family 6, model 106): results that differ, of 4,000,000 on each line, a million random numbers each rounded in four ways. The other two columns show how much the choice of model matters. A shorter run on a Core i7-8700B, in an Intel Mac, found no difference either.
 
 <!-- counts -->
 | Instruction and numbers | Intel model | AMD model | Correctly rounded |
