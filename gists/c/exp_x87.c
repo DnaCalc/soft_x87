@@ -4,7 +4,7 @@
    from -1/2 to 1/2, then (2^r - 1) + 1, then times 2^n. Only F2XM1, the step for 2^r - 1, depends
    on the maker.
 
-   Get the C package for your system from https://github.com/DnaCalc/soft_x87/releases, unpack it, then:
+   Get the C package for your system from https://github.com/DnaCalc/soft_x87/releases, unpack it, name its folder soft_x87, then:
      cc exp_x87.c -Isoft_x87/include soft_x87/lib/libsoft_x87.a -lm -o exp_x87 && ./exp_x87 */
 #include "soft_x87.h"
 #include <stdio.h>
