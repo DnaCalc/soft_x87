@@ -45,7 +45,9 @@ The [releases](https://github.com/DnaCalc/soft_x87/releases) have a package for 
 | C, C++ | unpack `soft_x87-0.1.0-SYSTEM`: a header, a static and a shared library | Windows, Linux, macOS |
 | Rust 1.88 or later | `cargo add --git https://github.com/DnaCalc/soft_x87 --tag v0.1.0 soft_x87` | everywhere |
 
-Windows, Linux and macOS packages are for 64-bit systems, with an Intel or AMD processor (`x64`) or an Arm one (`arm64`). The library has no dependencies.
+Windows, Linux and macOS packages are for 64-bit systems, with an Intel or AMD processor (`x64`) or an Arm one (`arm64`). The library needs no other package.
+
+On Linux the Python, .NET and shared C libraries need glibc 2.34 or later and `libgcc_s.so.1`. Ubuntu 22.04, Debian 12 and Red Hat Enterprise Linux 9 have both. On an older system, build the library from the source with `cargo build --release`. Alpine Linux has musl in the place of glibc, so these packages do not run there.
 
 ## Use it
 
@@ -112,7 +114,7 @@ console.log(ln(121.78, "amd")); // 4.8022161381804285
 
 ### Complete examples
 
-Five small programs that run by themselves, each as a Gist. The same files are in the folder [gists](gists).
+Five small programs that run by themselves, each as a Gist. The same files are in the folder [gists](https://github.com/DnaCalc/soft_x87/tree/main/gists) of the source, and not in the packages.
 
 | | |
 |---|---|
@@ -151,7 +153,7 @@ The table is a further run, on another Intel processor (family 6, model 106): re
 
 **AMD: no known difference.** On random numbers: 75,497,472 comparisons each for F2XM1, FPATAN and FPTAN, and 12,582,912 for FYL2X, without a difference. On the hardest numbers, chosen because several inner roundings are close at once: 98,982 numbers in four roundings, also without a difference. That search had found 449 numbers on which an earlier version of F2XM1 was wrong, always by one unit in the last place of the 80 bits. It is repaired. All this was on processors of family 23. Newer ones answer the same, as far as we asked: families 25 and 26, with random numbers and with 4,602 of the hardest.
 
-**Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on an Intel processor (family 6, model 207) and on two AMD processors of family 23. The answers are in [tests/answers](tests/answers), and the tests compare with them on every machine.
+**Special numbers: no known difference.** Zeros, infinities, NaNs, encodings that are no longer valid, subnormal numbers and the ends of the range were asked one by one and in pairs, on an Intel processor (family 6, model 207) and on two AMD processors of family 23. The answers are in [tests/answers](https://github.com/DnaCalc/soft_x87/tree/main/tests/answers) in the source, and the tests compare with them on every machine.
 
 You can repeat the comparison with your own PC. It takes about 20 seconds, and if your processor gives another answer, please [tell us](https://github.com/DnaCalc/soft_x87/issues):
 
