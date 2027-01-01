@@ -1,10 +1,9 @@
 name: Build and test
 
+# By hand only. Started on a tag v*, it also makes the draft of that release:
+#   gh workflow run build.yml --ref v0.2.0
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -64,7 +63,7 @@ jobs:
           name: all
           path: dist/*
 
-  # A tag makes a draft of a release. Somebody reads it and publishes it.
+  # Started on a tag, it makes a draft of a release. Somebody reads it and publishes it.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: portable
